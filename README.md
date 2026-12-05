@@ -85,26 +85,26 @@ Full testing lifecycle — scheduling → sample logging → results → review 
 <tr>
 <td width="50%" valign="top">
 
-### 🏛️ Atrium
-**Interactive 3D design-review platform** · *ArchScale Hackathon*
+### 🏛️ Atrium v2
+**Floor plan → editable 3D model, in the browser** · *solo build*
 
-Orbit + first-person walkthrough, clickable spec sheets, comments pinned to exact 3D coordinates, live multi-reviewer sync.
+Reads a vector PDF or image of a floor plan (walls, doors, windows, rooms, scale) and builds a model you can edit in 2D/3D, measure, walk through and export. No server: files never leave the browser.
 
-`−74% HDRI size` `idle draw calls → 0` `−62 KB gzip`
+`vector-first PDF reader` `60+ test scripts` `50 PDF fixtures` `CI`
 
-![R3F](https://img.shields.io/badge/React_Three_Fiber-000?style=flat-square&logo=threedotjs) ![Supabase](https://img.shields.io/badge/Realtime-3FCF8E?style=flat-square&logo=supabase&logoColor=white) · [**Repo**](https://github.com/RachitMittal-20/Atrium) · [**Live ↗**](https://atrium-ten-rho.vercel.app)
+![R3F](https://img.shields.io/badge/React_Three_Fiber-000?style=flat-square&logo=threedotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) · [**Repo**](https://github.com/RachitMittal-20/Atrium-v2) · [**Live ↗**](https://atrium-v2-ashen.vercel.app)
 
 </td>
 <td width="50%" valign="top">
 
-### 🎬 ContentIQ
-**AI video intelligence (RAG)**
+### ⚽ World Cup Match Predictor
+**Production ML forecasting system**
 
-Compares two YouTube videos side by side — transcript extraction, MiniLM embeddings, ChromaDB search, cited answers streamed over SSE.
+Time-weighted Dixon-Coles goal model on Elo ratings over 49,519 international matches. Walk-forward backtested on 17 seasons; beats both baselines in every one.
 
-`documented trade-offs` `Render + Vercel deploy`
+`log loss 0.890 vs 0.917 Elo` `model-regression CI gate`
 
-![Node](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Groq](https://img.shields.io/badge/Groq_LLM-F55036?style=flat-square) · [**Repo**](https://github.com/RachitMittal-20/ContentIQ) · [**Live ↗**](https://content-iq-lake.vercel.app)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) · [**Repo**](https://github.com/RachitMittal-20/Worldcup_Predictor) · [**Live ↗**](https://worldcup-predictor-rachit.vercel.app)
 
 </td>
 </tr>
