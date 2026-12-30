@@ -10,7 +10,7 @@ I build full-stack products with AI inside them, and I measure whether they work
 Final-year B.Tech CSE at SRMIST, class of 2027. Interned at Doritech and Nile Technologies.<br>
 **Looking for full-stack or AI engineering internships.** Also open to freelance work.
 
-**[LinkedIn](https://www.linkedin.com/in/rachit-mittal-354767298/)** &nbsp;&nbsp; **[Email](mailto:rachitmittalxc@gmail.com)** &nbsp;&nbsp; **[All repositories](https://github.com/RachitMittal-20?tab=repositories)**
+**[Resume](./assets/Rachit_Mittal_Resume.pdf)** &nbsp;&nbsp; **[LinkedIn](https://www.linkedin.com/in/rachit-mittal-354767298/)** &nbsp;&nbsp; **[Email](mailto:rachitmittalxc@gmail.com)** &nbsp;&nbsp; **[All repositories](https://github.com/RachitMittal-20?tab=repositories)**
 
 <br>
 
@@ -74,7 +74,7 @@ It predicts how long a jet engine can keep flying, trained on simulated NASA dat
 3. Measure, then optimise: every speed claim has a before and after.
 4. Pure core, tested hard: no I/O in core logic, so edge cases get tested.
 
-**Record:** Software Trainee at Doritech (2026), Full-Stack Intern at Nile Technologies (2026), 2nd at Bid2Code, top 5 of 62 teams at Botverse.
+**Record:** Software Trainee at Doritech (2026), Full-Stack Intern at Nile Technologies (2026).
 
 **Tools:** TypeScript, Python, Next.js, React, FastAPI, Postgres, three.js, LangChain, Docker.
 
