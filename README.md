@@ -4,9 +4,9 @@
 <!--  graph) or served by a stable renderer — no flaky stat cards.  -->
 <!-- ═══════════════════════════════════════════════════════════════ -->
 
-<!-- HERO — capsule-render banner; "twinkling" gives the moving-light effect -->
+<!-- HERO: self-contained animated SVG stored in this repo, built by assets/strand.py + assets/hero.py -->
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,40:0b3d91,75:1f6feb,100:58a6ff&height=230&section=header&text=Rachit%20Mittal&fontSize=58&fontColor=ffffff&fontAlignY=36&desc=Full-Stack%20Engineer%20%C2%B7%20LLM%20%26%20RAG%20Systems&descAlignY=58&descSize=20&animation=twinkling" width="100%"/>
+<img src="./assets/dna-hero.svg" alt="Rachit Mittal, full-stack engineer building LLM and RAG systems" width="100%"/>
 </div>
 
 <!-- TYPING LINE — each line is a real, shipped thing, not a slogan -->
