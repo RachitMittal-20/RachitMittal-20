@@ -1,0 +1,32 @@
+# Redraws the contribution strand every night from real GitHub data and commits it only when it changed.
+name: Redraw contribution strand
+
+on:
+  schedule:
+    - cron: "37 21 * * *"          # 21:37 UTC = 03:07 IST
+  workflow_dispatch:               # manual run from the Actions tab
+  push:                            # also runs when the drawing code changes
+    paths: ["assets/src/activity.py", "assets/src/kit.py", ".github/workflows/strand.yml"]
+
+permissions:
+  contents: write                  # lets the job commit the new drawing
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r assets/src/requirements.txt
+      - run: python assets/src/activity.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # counts public activity, plus private if your profile shows it
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Commit if changed
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/activity.svg assets/mobile/activity.svg assets/src/activity.json
+          git diff --cached --quiet || { git commit -m "chore: redraw contribution strand"; git push; }
