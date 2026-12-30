@@ -1,6 +1,7 @@
 """strand.py - renders ONE seamless turn of the DNA strand as a transparent 3-ink PNG.
 Because a helix repeats every turn, sliding this tile along its axis looks like rotation.
 hero.py imports the output (strand.png) and places it inside the animated SVG."""
+import pathlib
 import numpy as np
 from scipy.ndimage import gaussian_filter, distance_transform_edt
 from PIL import Image
@@ -111,8 +112,4 @@ rgb = np.zeros((h, w, 4), np.uint8)
 rgb[alive] = (*INK, 255); rgb[alive & light] = (*CREAM, 255); rgb[alive & red] = (*RED, 255)
 rgb[dust] = (*CREAM, 255); rgb[dust & (dustink > .52)] = (*INK, 255)
 rgb[dust & (bleed > .74)] = (*RED, 255)
-Image.fromarray(rgb).save('strand.png')
-# contact sheet: tile repeated, on black and on cream, to check seam and grain
-t = Image.fromarray(np.tile(rgb, (2,1,1))[: int(1.5*h)])
-sheet = Image.new('RGB', (2*w, t.height), CREAM); sheet.paste((27,26,24), (0,0,w,t.height))
-sheet.paste(t, (0,0), t); sheet.paste(t, (w,0), t); sheet.save('sheet.png'); print(sheet.size)
+Image.fromarray(rgb).save(pathlib.Path(__file__).parent/'strand.png')

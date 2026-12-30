@@ -1,9 +1,7 @@
 """hero.py - composes the profile hero: paper + panels (raster), strand (raster tile), type (outlines).
 Output dna-hero.svg is fully self-contained because GitHub blocks scripts, fonts and linked files in SVG images.
-Setup: pip install numpy scipy pillow fonttools brotli
-       npm pack @fontsource/abril-fatface @fontsource/space-mono, unpack each to f/<name>/package
-Run:   python strand.py && python hero.py"""
-import base64, io, glob
+Run: python assets/src/strand.py && python assets/src/hero.py"""
+import base64, io, pathlib
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter
@@ -11,6 +9,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
+HERE = pathlib.Path(__file__).parent
 W, H, S = 1200, 780, 1.4                       # SVG size and raster scale
 CREAM, BLACK, INK, RED = '#E8DBCA', '#1B1A18', '#120F0B', '#D23A1E'
 rgb = lambda c: tuple(int(c[i:i+2], 16) for i in (1, 3, 5))
@@ -43,7 +42,7 @@ def uri(img, colors=None):
     b = io.BytesIO(); img = img.quantize(colors, dither=0) if colors else img
     img.save(b, 'PNG', optimize=True); return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
 bg_uri = uri(Image.fromarray(bg), 8)
-st = Image.open('strand.png'); tw, th = 720, 1240                 # must match W, P in strand.py
+st = Image.open(HERE/'strand.png'); tw, th = 720, 1240                 # must match W, P in strand.py
 a = np.array(st); lut = np.zeros(a.shape[:2], np.uint8)           # 4-colour palette keeps it small
 for i, c in enumerate(((232,219,202),(18,15,11),(210,58,30)), 1): lut[(a[...,3]>0)&(a[...,:3]==c).all(-1)] = i
 pal = Image.fromarray(lut, 'P'); pal.putpalette([0,0,0, 232,219,202, 18,15,11, 210,58,30])
@@ -51,7 +50,7 @@ b = io.BytesIO(); pal.save(b, 'PNG', transparency=0, bits=2, optimize=True)
 strand_uri = 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
 
 # ---------- type, converted to outlines ----------
-find = lambda p: sorted(glob.glob('f/*/package/files/'+p))[0]
+find = lambda p: HERE/'fonts'/p
 DIDONE, MONO = TTFont(find('abril-fatface-latin-400-normal.woff2')), TTFont(find('space-mono-latin-400-normal.woff2'))
 def text(s, x, y, size, font=MONO, sx=1, track=0, fit=None):
     gs, cm, k = font.getGlyphSet(), font.getBestCmap(), size/font['head'].unitsPerEm
@@ -105,4 +104,4 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org
 {cross(1130,440,INK)}{cross(620,60,CREAM)}{cross(470,640,INK)}
 {block(['BUILT TO','BE TESTED.'], 1040, 724, 16, 24)}
 </g></svg>'''
-open('dna-hero.svg','w').write(svg); print(len(svg)//1024, 'KB', len(bg_uri)//1024, len(strand_uri)//1024)
+(HERE.parent/'dna-hero.svg').write_text(svg); print(len(svg)//1024, 'KB', len(bg_uri)//1024, len(strand_uri)//1024)
