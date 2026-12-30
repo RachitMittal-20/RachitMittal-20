@@ -1,7 +1,7 @@
 """activity.py - prints a year of real GitHub contributions as a DNA strand.
-The strand swells in busy weeks; the barcode under it gives each week's exact count.
+The strand swells in busy weeks, and its busiest rungs print red.
 Runs daily in .github/workflows/strand.yml, which supplies GITHUB_TOKEN. Without a token it reuses activity.json."""
-import datetime as dt, json, os, urllib.request
+import json, os, urllib.request
 from kit import *
 DATA = HERE/'activity.json'; USER = os.environ.get('PROFILE_USER', 'RachitMittal-20')
 
@@ -13,7 +13,6 @@ def fetch():
     return {'start': c['weeks'][0]['firstDay'], 'weeks': [sum(d['contributionCount'] for d in w['contributionDays']) for w in c['weeks']]}
 if os.environ.get('GITHUB_TOKEN'): DATA.write_text(json.dumps(fetch()))
 D = json.loads(DATA.read_text()); wk = np.array(D['weeks'], float); n = len(wk); total = int(wk.sum())
-day0 = dt.date.fromisoformat(D['start']); peak = int(wk.argmax()); active = int((wk > 0).sum())
 
 def strand(W, H, turns, vertical=False):
     """Two ribbons and one rung per week, splatted to a depth buffer. x runs through the year."""
@@ -35,28 +34,10 @@ def strand(W, H, turns, vertical=False):
         nz = np.sqrt(1-f**2*.98); s = (.20+.85*np.clip(-f*.62+nz*.62, 0, 1))*(.62+.38*np.sin(a))
         splat((t*W).ravel(), (y+f*th).ravel(), (z+nz*th).ravel(), s.ravel(), (.75*np.interp(t, (np.arange(n)+.5)/n, hot)*(np.sin(a*.5+1) > .55)).ravel())
     return ink(tone.reshape(h,w), mask.reshape(h,w), red.reshape(h,w), 17, .75)
-def barcode(x, y, W, H, c):                           # one bar per week, exact height
-    o = ''
-    for i, v in enumerate(wk):
-        q = max(2, v/wk.max()*H); o += f'<rect x="{x+i*W/n:.1f}" y="{y-q:.1f}" width="{W/n*.62:.1f}" height="{q:.1f}" fill="{RED if i == peak else c}"/>'
-    return o
-def months(x, y, W, size, c, step=1):
-    o, last = '', None
-    for i in range(n):
-        m = (day0+dt.timedelta(days=7*i+3)); 
-        if m.month != last and i < n-1 and (i or (m+dt.timedelta(days=21)).month == m.month):
-            if (m.month-1) % step == 0: o += path(m.strftime('%b').upper(), x+i*W/n, y, size)
-            last = m.month
-    return f'<path fill="{c}" d="{o}"/>'
-pk = (day0+dt.timedelta(days=7*peak)).strftime('%d %b').upper(); label = f'{total} GitHub contributions in the last 12 months, busiest in the week of {pk.title()} with {int(wk.max())}'
-css = '@keyframes scan{from{transform:none}to{transform:translateX(var(--w))}}.scan{animation:scan 14s linear infinite alternate}'
-W, H = 1200, 560; b = paper(W, H, [(0,150,1200,452)], [(1080,150,70)], [], seed=61)+grid(0,150,1200,452)
-b += title(str(total), 37, 122, 118, RED)+lines(['CONTRIBUTIONS IN THE LAST 12 MONTHS.','THE STRAND SWELLS IN MY BUSIEST WEEKS.'], 60+width(str(total),118,DIDONE)*.66, 88, 18, 28)
-b += image(strand(1120, 290, 5), 40, 156, 1120, 290)+f'<path class="scan" style="--w:1120px" d="M40 150V452" stroke="{CREAM}" stroke-opacity=".7"/>'
-b += barcode(40, 512, 1120, 46, INK)+months(40, 538, 1120, 14, INK)
-svg('activity.svg', W, H, label, b, css)
-W, H = 640, 700; b = paper(W, H, [(0,200,640,470)], [(560,200,56)], [], seed=62)+grid(0,200,640,470)
-b += title(str(total), 32, 130, 130, RED)+lines(['CONTRIBUTIONS','LAST 12 MONTHS'], 52+width(str(total),130,DIDONE)*.66, 84, 25, 36)
-b += image(strand(600, 260, 3), 20, 205, 600, 260)+f'<path class="scan" style="--w:600px" d="M20 200V470" stroke="{CREAM}" stroke-opacity=".7"/>'
-b += barcode(32, 590, 576, 90, INK)+months(32, 626, 576, 22, INK, 2)+lines([f'BUSIEST WEEK: {pk}, {int(wk.max())}'], 32, 670, 22)
-svg('mobile/activity.svg', W, H, label, b, css)
+label = f'{total} GitHub contributions in the last 12 months, drawn as a DNA strand that swells in busy weeks'
+W, H = 1200, 400; b = paper(W, H, [(0,0,1200,316)], seed=61)+image(strand(1200, 290, 5), 0, 13, 1200, 290)
+b += lines([f'{total} CONTRIBUTIONS IN 12 MONTHS'], 64, 367, 22)+lines(['WIDER MEANS BUSIER'], 1136, 367, 22, right=True)
+svg('activity.svg', W, H, label, b)
+W, H = 640, 420; b = paper(W, H, [(0,0,640,300)], seed=62)+image(strand(640, 260, 3), 0, 20, 640, 260)
+b += lines([f'{total} CONTRIBUTIONS IN 12 MONTHS'], 40, 370, 27)
+svg('mobile/activity.svg', W, H, label, b)
