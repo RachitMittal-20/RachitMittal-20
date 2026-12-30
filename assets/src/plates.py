@@ -1,7 +1,6 @@
-"""plates.py - prints the project plates, link tabs, field notes and phone hero for the profile README.
-Run: python assets/src/plates.py            (everything)
-     python assets/src/plates.py trident    (one plate)"""
-import sys
+"""plates.py - prints the three featured plates, three small tiles and the phone hero for the profile README.
+The hero is the loud page; everything here stays quiet: no grids, discs or badges.
+Run: python assets/src/plates.py"""
 from kit import *
 SW, SH = 640, 520                                     # every specimen is drawn on this canvas, in SVG units
 yy, xx = np.mgrid[0:int(SH*S), 0:int(SW*S)].astype(np.float32)/S; X, Y = xx-SW/2, yy-SH/2
@@ -100,63 +99,28 @@ def core():                                           # a stack of documents; th
     dx, dy = project((0,0,1.5), R, sc)
     return body, f'.chunk{{animation:chunk 7s cubic-bezier(.6,0,.2,1) infinite}}@keyframes chunk{{0%,10%,95%,100%{{transform:none}}35%,70%{{transform:translate({dx:.0f}px,{dy:.0f}px)}}}}'
 
-# ---------------- plates ----------------
-PLATES = [
- ('trident','01',['TRIDENT','ORACLE'],'450+','UNIT TESTS',['READS A VENDOR INVOICE, CHECKS IT','AGAINST WHAT WAS ORDERED AND WHAT','ARRIVED, THEN POSTS IT OR FLAGS IT.'],'NEXT.JS / FASTAPI / POSTGRES / GEMINI',invoice),
- ('engine','02',['ENGINE','TWIN'],'685','AUTOMATED TESTS',['PREDICTS THE REMAINING LIFE OF 20','SIMULATED TURBOFANS, LIVE, ON A 3D','ENGINE YOU CAN LOOK INSIDE.'],'C# / .NET / ONNX / REACT / THREE.JS',turbofan),
- ('worldcup','03',['WORLD CUP','PREDICTOR'],'0.890','LOG LOSS VS 0.917 FOR ELO',['A DIXON-COLES MODEL ON 49,519','MATCHES, BACKTESTED OVER 17 SEASONS','WITHOUT SEEING THE FUTURE.'],'PYTHON / FASTAPI / NEXT.JS',football),
- ('atrium','04',['ATRIUM','V2'],'50','PDF TEST FIXTURES',['TURNS A FLOOR PLAN INTO A 3D MODEL','YOU CAN EDIT, MEASURE AND WALK','THROUGH. FILES STAY IN YOUR BROWSER.'],'TYPESCRIPT / THREE.JS / WASM',plan),
- ('strongpath','05',['STRONG','PATH'],'7','STAGE TESTING PIPELINE',['RUNS WORKPLACE HEALTH TESTING FROM','SCHEDULING TO RESULTS, WITH A','PRIVATE PORTAL FOR EACH CLIENT.'],'NEXT.JS / SUPABASE / ROW LEVEL SECURITY',vials),
- ('ragforge','06',['RAG','FORGE'],'6','QUALITY METRICS PER ANSWER',['ANSWERS QUESTIONS FROM PRIVATE','DOCUMENTS, THEN SCORES HOW FAR','EACH ANSWER CAN BE TRUSTED.'],'FASTAPI / LANGCHAIN / CHROMADB',core)]
+# ---------------- plates: one object, one name, one sentence ----------------
+FEATURED = [
+ ('trident','01',['TRIDENT','ORACLE'],['CHECKS EVERY INVOICE AGAINST','WHAT ACTUALLY ARRIVED.'],invoice),
+ ('engine','02',['ENGINE','TWIN'],['PREDICTS WHEN A JET ENGINE','NEEDS REPAIR.'],turbofan),
+ ('worldcup','03',['WORLD CUP','PREDICTOR'],['FORECASTS FOOTBALL FROM','49,519 MATCHES.'],football)]
+TILES = [('atrium','ATRIUM V2',plan),('strongpath','STRONG PATH',vials),('ragforge','RAGFORGE',core)]
 def plate(i):
-    key, no, name, stat, cap, desc, stack, spec = PLATES[i]; art, css = spec(); label = f"{' '.join(name).title()}: {' '.join(desc).capitalize()} {stat} {cap.lower()}."
-    flip = i % 2; big = 100
-    fit = [min(width(n, big*1.45, DIDONE)*.60, 500) for n in name]
-    W, H = 1200, 520; px = 0 if flip else 600; tx = 664 if flip else 40        # specimen side alternates down the page
-    pan = [(0,0,560,400),(120,400,470,520)] if flip else [(640,0,1200,400),(730,400,1080,520)]
-    dc = [(500,400,66)] if flip else [(700,400,66)]
-    b = paper(W, H, pan, dc, [(20,430,84,515) if flip else (1116,430,1180,515)], seed=60+i)+grid(*pan[0])
-    b += f'<g transform="translate({-30 if flip else 590} -4)">{art}</g>'
-    b += lines([f'FIG. {no}'], tx, 48, 18)+f'<path d="M{tx+96} 42H{tx+470}" stroke="{INK}" stroke-opacity=".5"/>'
-    b += title(name[0], tx-3, 168, 145, INK, fit[0])+title(name[1], tx-3, 290, 145, RED, fit[1])
-    b += lines(desc, tx, 336, 18, 26)+title(stat, tx-2, 470, 76, INK)
-    sw = width(stat, 76, DIDONE)*.66; b += lines([cap], tx+sw+18, 446, 17)+lines([stack], tx+sw+18, 470, 15.5)
+    key, no, name, desc, spec = FEATURED[i]; art, css = spec(); flip = i % 2
+    label = f"{' '.join(name).title()}: {' '.join(desc).capitalize()}"
+    fit = [width(n, 145, DIDONE)*.60 for n in name]; k = min(1, 460/max(fit)); fit = [f*k for f in fit]
+    W, H = 1200, 500; px = 0 if flip else 600; tx = 680 if flip else 64       # half black, half empty paper
+    b = paper(W, H, [(px, 0, px+600, H)], seed=60+i)+f'<g transform="translate({px-20} -10)">{art}</g>'
+    b += title(name[0], tx-3, 210, 145, INK, fit[0])+title(name[1], tx-3, 332, 145, RED, fit[1])+lines(desc, tx, 400, 22, 32)
     svg(f'plate-{no}-{key}.svg', W, H, label, b, css)
-    W, H = 640, 860; b = paper(W, H, [(60,0,640,400),(180,400,520,456)], [(92,392,58)], [], seed=80+i)+grid(60,0,640,400)
-    b += f'<g transform="translate(16 -26) scale(.98)">{art}</g>'
-    fm = [min(f*1.0, 560) for f in fit]
-    b += lines([f'FIG. {no}'], 82, 40, 24, fill=CREAM)+title(name[0], 32, 582, 145, INK, fm[0])+title(name[1], 32, 700, 145, RED, fm[1])
-    b += title(stat, 32, 812, 92, INK); sw = width(stat, 92, DIDONE)*.66
-    b += lines([cap], 32+sw+18, 780, min(25, (560-sw)/width(cap, 1)))+lines([stack], 32+sw+18, 811, min(21, (560-sw)/width(stack, 1)))
+    W, H = 640, 860; b = paper(W, H, [(0, 0, W, 500)], seed=80+i)+f'<g transform="translate(0 -10)">{art}</g>'
+    b += title(name[0], 36, 636, 130, INK, fit[0]*.95)+title(name[1], 36, 744, 130, RED, fit[1]*.95)+lines(desc, 40, 796, 27, 36)
     svg(f'mobile/plate-{no}-{key}.svg', W, H, label, b, css)
-
-def tab(name, text, sub, dark):                       # link tabs under the hero
-    W, H = 400, 96; c = CREAM if dark else INK
-    b = paper(W, H, [], [], [], dark, 90+len(name)); b += title(text, 22, 64, 58, RED if dark else INK)
-    b += lines([sub], W-52, 57, 14, fill=c, right=True)+f'<path d="M{W-38} 60l17 -17m-14 0h14v14" stroke="{RED}" stroke-width="3" fill="none"/>'
-    svg(f'link-{name}.svg', W, H, f'{text.title()}: {sub.lower()}', b)
-
-RULES = [('THE DATABASE IS THE SECURITY BOUNDARY.','ROW LEVEL SECURITY OVER HAND-ROLLED CHECKS.'),('FEWER MOVING PARTS.','A POSTGRES QUEUE BEFORE REDIS OR CELERY.'),
-         ('MEASURE, THEN OPTIMISE.','EVERY SPEED CLAIM HAS A BEFORE AND AFTER.'),('PURE CORE, TESTED HARD.','NO I/O IN CORE LOGIC, SO EDGE CASES GET TESTED.')]
-RECORD = [('2026','DORITECH, SOFTWARE TRAINEE'),('2026','NILE TECHNOLOGIES, FULL-STACK INTERN'),('2ND','BID2CODE HACKATHON'),('TOP 5','BOTVERSE, OF 62 TEAMS')]
-TOOLS = ['TYPESCRIPT','PYTHON','NEXT.JS','REACT','FASTAPI','POSTGRES','THREE.JS','LANGCHAIN','DOCKER']
-def notes():
-    def rules(x, y, k, step):
-        o = ''
-        for i, (a, c) in enumerate(RULES):
-            o += title(str(i+1), x, y+i*step+k*22, k*54, RED)+lines([a], x+k*52, y+i*step, k*18, fill=CREAM)+lines([c], x+k*52, y+i*step+k*25, k*15, fill='#B9AE9F')
-        return o
-    def record(x, y, k, step, c=INK): return ''.join(title(a, x, y+i*step, k*34, RED)+lines([t], x+k*92, y+i*step-k*2, k*16, fill=c) for i, (a, t) in enumerate(RECORD))
-    W, H = 1200, 560; b = paper(W, H, [(560,0,1200,560)], [(560,470,44)], [], seed=70)+grid(560,0,1200,560)
-    b += title('FIELD', 37, 150, 145, INK, 300)+title('NOTES', 37, 270, 145, RED, 300)+record(40, 336, 1, 38)
-    b += lines(['   '.join(TOOLS[:4]), '   '.join(TOOLS[4:7]), '   '.join(TOOLS[7:])], 40, 492, 15, 23)
-    b += lines(['HOW I BUILD'], 628, 48, 18, fill=CREAM)+rules(626, 128, 1.1, 112)
-    svg('field-notes.svg', W, H, 'Field notes: how I build, record and tools', b)
-    W, H = 640, 1240; b = paper(W, H, [(0,640,640,1240)], [(560,640,54)], [], seed=71)+grid(0,640,640,1240)
-    b += title('FIELD', 32, 150, 145, INK, 330)+title('NOTES', 32, 270, 145, RED, 330)+record(34, 344, 1.28, 50)
-    b += lines(['  '.join(TOOLS[:4]), '  '.join(TOOLS[4:7]), '  '.join(TOOLS[7:])], 34, 552, 20, 30)
-    b += lines(['HOW I BUILD'], 34, 700, 24, fill=CREAM)+rules(34, 775, 1.14, 122)
-    svg('mobile/field-notes.svg', W, H, 'Field notes: how I build, record and tools', b)
+def tile(i):                                          # smaller work: object above, name below
+    key, name, spec = TILES[i]; art, css = spec(); W, H = 400, 440
+    b = paper(W, H, [(0, 0, W, 340)], seed=50+i)+f'<g transform="translate(24 28) scale(.55)">{art}</g>'
+    b += title(name, 22, 408, 60, INK, min(width(name, 60, DIDONE)*.72, 356))
+    svg(f'tile-{key}.svg', W, H, name.title(), b, css)
 def phone_hero():                                     # same strand as the hero, stacked for narrow screens
     a = np.array(Image.open(HERE/'strand.png')); idx = np.zeros(a.shape[:2], np.uint8)
     for i in (1, 2, 3): idx[(a[...,3] > 0) & (a[...,:3] == PAL[i*3:i*3+3]).all(-1)] = i
@@ -169,9 +133,5 @@ def phone_hero():                                     # same strand as the hero,
     svg('mobile/dna-hero.svg', W, H, 'Rachit Mittal, full-stack engineer building LLM and RAG systems', b, f'.turn{{animation:turn 26s linear infinite}}@keyframes turn{{to{{transform:translateY({th}px)}}}}')
 
 if __name__ == '__main__':
-    want = sys.argv[1:]
-    for i, p in enumerate(PLATES):
-        if not want or p[0] in want: plate(i)
-    if not want or 'rest' in want:
-        tab('linkedin','LINKEDIN','RACHIT MITTAL',0); tab('email','EMAIL','SAY HELLO',1); tab('repos','ALL WORK','REPOSITORIES',0)
-        notes(); phone_hero()
+    for i in range(3): plate(i); tile(i)
+    phone_hero()

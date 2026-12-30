@@ -63,10 +63,10 @@ def paper(W, H, panels=(), discs=(), strips=(), dark=False, seed=3):
     """Cream stock with worn black panels, red discs and fading red strips, all in SVG units."""
     w, h = int(W*S), int(H*S); rng = np.random.default_rng(seed); yy, xx = np.mgrid[0:h, 0:w]/S
     fine, blob = rank(rng, h, w, .8), rank(rng, h, w, 1.5); a = np.full((h, w), 2 if dark else 1, np.uint8)
-    a[blob > (.9982 if dark else .9992)] = 1 if dark else 2
+    a[blob > (.9990 if dark else .9997)] = 1 if dark else 2
     for x0,y0,x1,y1 in panels:
         d = np.minimum.reduce([xx-x0 if x0>0 else xx*0+9, x1-xx if x1<W else xx*0+9, yy-y0 if y0>0 else yy*0+9, y1-yy if y1<H else yy*0+9])
-        m = (d > 0) & ~((d < 2.2) & (blob > .6)); a[m] = 2; a[m & (blob > .9988)] = 1
+        m = (d > 0) & ~((d < 2.2) & (blob > .6)); a[m] = 2; a[m & (blob > .9996)] = 1
     for x,y,r in discs: a[(np.hypot(xx-x, yy-y) < r) & (blob > .2)] = 3
     for x0,y0,x1,y1 in strips:
         a[(xx>x0)&(xx<x1)&(yy>y0)&(yy<y1)&(blob > .15+.85*(yy-y0)/(y1-y0))] = 3
