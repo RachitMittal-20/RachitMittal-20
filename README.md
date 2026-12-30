@@ -17,17 +17,19 @@ Final-year B.Tech CSE at SRMIST, class of 2027. Interned at Doritech and Nile Te
 <!-- FEATURED: each plate opens its repository -->
 <a href="https://github.com/RachitMittal-20/Trident_Oracle"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/feature-01-trident.svg"><img src="./assets/feature-01-trident.svg" width="100%" alt="Trident Oracle: checks every invoice against what actually arrived"></picture></a>
 
+**450+ unit tests** · Next.js, FastAPI, Postgres · [Code](https://github.com/RachitMittal-20/Trident_Oracle) · [Design decisions](https://github.com/RachitMittal-20/Trident_Oracle/blob/main/docs/DECISIONS.md)
+
 <br>
 
 <a href="https://github.com/RachitMittal-20/engine-digital-twin"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/feature-02-engine.svg"><img src="./assets/feature-02-engine.svg" width="100%" alt="Engine Digital Twin: predicts when a simulated jet engine needs repair"></picture></a>
 
-[Live demo](https://engine-digital-twin.vercel.app)
+**685 automated tests** · C#, .NET, ONNX, three.js · [Code](https://github.com/RachitMittal-20/engine-digital-twin) · [Live demo](https://engine-digital-twin.vercel.app) · [Model results](https://github.com/RachitMittal-20/engine-digital-twin#model-results)
 
 <br>
 
 <a href="https://github.com/RachitMittal-20/Worldcup_Predictor"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/feature-03-worldcup.svg"><img src="./assets/feature-03-worldcup.svg" width="100%" alt="World Cup Predictor: forecasts football from 49,519 matches"></picture></a>
 
-[Live demo](https://worldcup-predictor-rachit.vercel.app)
+**Log loss 0.890 against 0.917 for Elo** · Python, FastAPI, Next.js · [Code](https://github.com/RachitMittal-20/Worldcup_Predictor) · [Live demo](https://worldcup-predictor-rachit.vercel.app) · [How it was tested](https://github.com/RachitMittal-20/Worldcup_Predictor#model-performance)
 
 <br>
 
