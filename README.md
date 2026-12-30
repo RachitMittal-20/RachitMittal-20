@@ -13,17 +13,17 @@ Open to internships and freelance work.
 <br>
 
 <!-- FEATURED: each plate opens its repository -->
-<a href="https://github.com/RachitMittal-20/Trident_Oracle"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/plate-01-trident.svg"><img src="./assets/plate-01-trident.svg" width="100%" alt="Trident Oracle: checks every invoice against what actually arrived"></picture></a>
+<a href="https://github.com/RachitMittal-20/Trident_Oracle"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/feature-01-trident.svg"><img src="./assets/feature-01-trident.svg" width="100%" alt="Trident Oracle: checks every invoice against what actually arrived"></picture></a>
 
 <br>
 
-<a href="https://github.com/RachitMittal-20/engine-digital-twin"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/plate-02-engine.svg"><img src="./assets/plate-02-engine.svg" width="100%" alt="Engine Digital Twin: predicts when a simulated jet engine needs repair"></picture></a>
+<a href="https://github.com/RachitMittal-20/engine-digital-twin"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/feature-02-engine.svg"><img src="./assets/feature-02-engine.svg" width="100%" alt="Engine Digital Twin: predicts when a simulated jet engine needs repair"></picture></a>
 
 [Live demo](https://engine-digital-twin.vercel.app)
 
 <br>
 
-<a href="https://github.com/RachitMittal-20/Worldcup_Predictor"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/plate-03-worldcup.svg"><img src="./assets/plate-03-worldcup.svg" width="100%" alt="World Cup Predictor: forecasts football from 49,519 matches"></picture></a>
+<a href="https://github.com/RachitMittal-20/Worldcup_Predictor"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/feature-03-worldcup.svg"><img src="./assets/feature-03-worldcup.svg" width="100%" alt="World Cup Predictor: forecasts football from 49,519 matches"></picture></a>
 
 [Live demo](https://worldcup-predictor-rachit.vercel.app)
 
@@ -39,7 +39,7 @@ Open to internships and freelance work.
 <br>
 
 <!-- ACTIVITY: redrawn nightly from real data by .github/workflows/strand.yml -->
-<picture><source media="(max-width: 600px)" srcset="./assets/mobile/activity.svg"><img src="./assets/activity.svg" width="100%" alt="My GitHub contributions over the last 12 months, drawn as a DNA strand"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/mobile/year.svg"><img src="./assets/year.svg" width="100%" alt="My GitHub contributions over the last 12 months, drawn as a DNA strand"></picture>
 
 <br>
 

@@ -37,7 +37,7 @@ def strand(W, H, turns, vertical=False):
 label = f'{total} GitHub contributions in the last 12 months, drawn as a DNA strand that swells in busy weeks'
 W, H = 1200, 400; b = paper(W, H, [(0,0,1200,316)], seed=61)+image(strand(1200, 290, 5), 0, 13, 1200, 290)
 b += lines([f'{total} CONTRIBUTIONS IN 12 MONTHS'], 64, 367, 22)+lines(['WIDER MEANS BUSIER'], 1136, 367, 22, right=True)
-svg('activity.svg', W, H, label, b)
+svg('year.svg', W, H, label, b)
 W, H = 640, 420; b = paper(W, H, [(0,0,640,300)], seed=62)+image(strand(640, 260, 3), 0, 20, 640, 260)
 b += lines([f'{total} CONTRIBUTIONS IN 12 MONTHS'], 40, 370, 27)
-svg('mobile/activity.svg', W, H, label, b)
+svg('mobile/year.svg', W, H, label, b)

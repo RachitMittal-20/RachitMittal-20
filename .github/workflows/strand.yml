@@ -28,5 +28,5 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add assets/activity.svg assets/mobile/activity.svg assets/src/activity.json
+          git add assets/year.svg assets/mobile/year.svg assets/src/activity.json
           git diff --cached --quiet || { git commit -m "chore: redraw contribution strand"; git push; }

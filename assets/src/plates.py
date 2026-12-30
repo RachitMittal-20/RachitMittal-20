@@ -112,10 +112,10 @@ def plate(i):
     W, H = 1200, 500; px = 0 if flip else 600; tx = 680 if flip else 64       # half black, half empty paper
     b = paper(W, H, [(px, 0, px+600, H)], seed=60+i)+f'<g transform="translate({px-20} -10)">{art}</g>'
     b += title(name[0], tx-3, 210, 145, INK, fit[0])+title(name[1], tx-3, 332, 145, RED, fit[1])+lines(desc, tx, 400, 22, 32)
-    svg(f'plate-{no}-{key}.svg', W, H, label, b, css)
+    svg(f'feature-{no}-{key}.svg', W, H, label, b, css)
     W, H = 640, 860; b = paper(W, H, [(0, 0, W, 500)], seed=80+i)+f'<g transform="translate(0 -10)">{art}</g>'
     b += title(name[0], 36, 636, 130, INK, fit[0]*.95)+title(name[1], 36, 744, 130, RED, fit[1]*.95)+lines(desc, 40, 796, 27, 36)
-    svg(f'mobile/plate-{no}-{key}.svg', W, H, label, b, css)
+    svg(f'mobile/feature-{no}-{key}.svg', W, H, label, b, css)
 def tile(i):                                          # smaller work: object above, name below
     key, name, spec = TILES[i]; art, css = spec(); W, H = 400, 440
     b = paper(W, H, [(0, 0, W, 340)], seed=50+i)+f'<g transform="translate(24 28) scale(.55)">{art}</g>'
