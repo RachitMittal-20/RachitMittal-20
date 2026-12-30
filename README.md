@@ -8,46 +8,53 @@
 I build full-stack products with AI inside them, and I measure whether they work.
 
 Final-year B.Tech CSE at SRMIST, class of 2027. Interned at Doritech and Nile Technologies.<br>
-**Open to internships and freelance work.**
+**Looking for full-stack or AI engineering internships.** Also open to freelance work.
 
 **[LinkedIn](https://www.linkedin.com/in/rachit-mittal-354767298/)** &nbsp;&nbsp; **[Email](mailto:rachitmittalxc@gmail.com)** &nbsp;&nbsp; **[All repositories](https://github.com/RachitMittal-20?tab=repositories)**
 
 <br>
 
-<!-- FEATURED: each plate opens its repository -->
-<a href="https://github.com/RachitMittal-20/Trident_Oracle"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/feature-01-trident.svg"><img src="./assets/feature-01-trident.svg" width="100%" alt="Trident Oracle: checks every invoice against what actually arrived"></picture></a>
+<!-- EVIDENCE: each plate makes one claim and proves it; the numbers live in assets/src/evidence.json -->
+<a href="https://github.com/RachitMittal-20/Atrium-v2"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/proof-atrium.svg"><img src="./assets/proof-atrium.svg" width="100%" alt="Atrium v2: every check passed, and the scale was still 7% wrong. It measured to the base of each arrowhead instead of the tip."></picture></a>
 
-**450+ unit tests** · Next.js, FastAPI, Postgres · [Code](https://github.com/RachitMittal-20/Trident_Oracle) · [Design decisions](https://github.com/RachitMittal-20/Trident_Oracle/blob/main/docs/DECISIONS.md)
+Atrium turns a floor plan into an editable 3D model. On one real drawing every length came out short by the same proportion, so the readings agreed with each other and the check said "good".
 
-<br>
-
-<a href="https://github.com/RachitMittal-20/engine-digital-twin"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/feature-02-engine.svg"><img src="./assets/feature-02-engine.svg" width="100%" alt="Engine Digital Twin: predicts when a simulated jet engine needs repair"></picture></a>
-
-**685 automated tests** · C#, .NET, ONNX, three.js · [Code](https://github.com/RachitMittal-20/engine-digital-twin) · [Live demo](https://engine-digital-twin.vercel.app) · [Model results](https://github.com/RachitMittal-20/engine-digital-twin#model-results)
+[How I found it](https://github.com/RachitMittal-20/Atrium-v2/blob/main/docs/case-study-arrowhead-scale.md) &nbsp;·&nbsp; [Code](https://github.com/RachitMittal-20/Atrium-v2) &nbsp;·&nbsp; [Live demo](https://atrium-v2-ashen.vercel.app)
 
 <br>
 
-<a href="https://github.com/RachitMittal-20/Worldcup_Predictor"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/feature-03-worldcup.svg"><img src="./assets/feature-03-worldcup.svg" width="100%" alt="World Cup Predictor: forecasts football from 49,519 matches"></picture></a>
+<a href="https://github.com/RachitMittal-20/Worldcup_Predictor"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/proof-worldcup.svg"><img src="./assets/proof-worldcup.svg" width="100%" alt="World Cup Predictor: lower error than Elo ratings in all 17 seasons from 2010 to 2026"></picture></a>
 
-**Log loss 0.890 against 0.917 for Elo** · Python, FastAPI, Next.js · [Code](https://github.com/RachitMittal-20/Worldcup_Predictor) · [Live demo](https://worldcup-predictor-rachit.vercel.app) · [How it was tested](https://github.com/RachitMittal-20/Worldcup_Predictor#model-performance)
+A football model tested only on matches played after the ones it learned from.
 
-<br>
-
-<!-- SMALLER WORK: three tiles in a row -->
-<p align="center">
-  <a href="https://github.com/RachitMittal-20/Atrium-v2"><img src="./assets/tile-atrium.svg" width="32%" alt="Atrium v2: floor plans into editable 3D"></a>
-  <a href="https://github.com/RachitMittal-20/NileTech_Internship"><img src="./assets/tile-strongpath.svg" width="32%" alt="Strong Path: workplace health testing"></a>
-  <a href="https://github.com/RachitMittal-20/RagForge"><img src="./assets/tile-ragforge.svg" width="32%" alt="RagForge: document answers with quality scores"></a>
-</p>
+[How it was tested](https://github.com/RachitMittal-20/Worldcup_Predictor#model-performance) &nbsp;·&nbsp; [Code](https://github.com/RachitMittal-20/Worldcup_Predictor) &nbsp;·&nbsp; [Live demo](https://worldcup-predictor-rachit.vercel.app)
 
 <br>
 
-<!-- ACTIVITY: redrawn nightly from real data by .github/workflows/strand.yml -->
-<picture><source media="(max-width: 600px)" srcset="./assets/mobile/year.svg"><img src="./assets/year.svg" width="100%" alt="My GitHub contributions over the last 12 months, drawn as a DNA strand"></picture>
+<a href="https://github.com/RachitMittal-20/Trident_Oracle"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/proof-trident.svg"><img src="./assets/proof-trident.svg" width="100%" alt="Trident Oracle, example order: 12 ordered, 9 arrived, 12 billed. The three missing crates are flagged."></picture></a>
+
+Trident Oracle reads vendor invoices and checks them against what arrived, not just what was ordered. 450+ unit tests.
+
+[Why I built it this way](https://github.com/RachitMittal-20/Trident_Oracle/blob/main/docs/DECISIONS.md) &nbsp;·&nbsp; [Code](https://github.com/RachitMittal-20/Trident_Oracle)
 
 <br>
 
-<!-- PLAIN TEXT: the same facts for screen readers, search and copy-paste -->
+<a href="https://github.com/RachitMittal-20/engine-digital-twin"><picture><source media="(max-width: 600px)" srcset="./assets/mobile/proof-engine.svg"><img src="./assets/proof-engine.svg" width="100%" alt="Engine Digital Twin: typical prediction error of 45 cycles when guessing the average, 20 with a linear model, 16 with the final model"></picture></a>
+
+It predicts how long a jet engine can keep flying, trained on simulated NASA data, and shows the failing part in 3D. 685 automated tests.
+
+[Full results](https://github.com/RachitMittal-20/engine-digital-twin#model-results) &nbsp;·&nbsp; [Code](https://github.com/RachitMittal-20/engine-digital-twin) &nbsp;·&nbsp; [Live demo](https://engine-digital-twin.vercel.app)
+
+<br>
+
+**Also built**
+
+[Strong Path](https://github.com/RachitMittal-20/NileTech_Internship) runs workplace health testing from scheduling to results ([live demo](https://strongpath-diagnostics.vercel.app)).<br>
+[RagForge](https://github.com/RachitMittal-20/RagForge) answers questions from private documents and scores every answer.
+
+<br>
+
+<!-- PLAIN TEXT: project summaries, working principles, record and tools -->
 <details>
 <summary>More about each project, how I build, and tools</summary>
 
