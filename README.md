@@ -5,8 +5,10 @@
 
 <br>
 
-I build full-stack products with AI inside them, and I measure whether they work.<br>
-Open to internships and freelance work.
+I build full-stack products with AI inside them, and I measure whether they work.
+
+Final-year B.Tech CSE at SRMIST, class of 2027. Interned at Doritech and Nile Technologies.<br>
+**Open to internships and freelance work.**
 
 **[LinkedIn](https://www.linkedin.com/in/rachit-mittal-354767298/)** &nbsp;&nbsp; **[Email](mailto:rachitmittalxc@gmail.com)** &nbsp;&nbsp; **[All repositories](https://github.com/RachitMittal-20?tab=repositories)**
 
